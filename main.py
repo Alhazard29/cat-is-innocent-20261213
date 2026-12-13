@@ -61,6 +61,7 @@ def main() -> int:
         raise ValueError(
             f"image is {width}x{height}, over the 1024x1024 gate")
 
+    expected = hashlib.sha256(data).digest()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     dest = os.path.join(out_dir, "entry.png")
@@ -70,7 +71,7 @@ def main() -> int:
 
     with open(dest, "rb") as fh:
         written = fh.read()
-    if hashlib.sha256(written).digest() != hashlib.sha256(data).digest():
+    if hashlib.sha256(written).digest() != expected:
         raise ValueError("written entry.png does not match the source image")
     return 0
 
